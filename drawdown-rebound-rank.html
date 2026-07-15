@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>第三轮抗跌与上涨排名连接图</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:2200px;margin:0 auto;border:0}</style>
+</head>
+<body>
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="第三轮抗跌与上涨排名连接图" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;第三轮抗跌与上涨排名连接图&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(--background) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: light-dark(rgb(255 255 255), rgb(24 24 24));
+  --foreground: light-dark(rgb(26 28 31), rgb(255 255 255));
+  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card-foreground: var(--foreground);
+  --popover: light-dark(rgb(255 255 255), rgb(45 45 45));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --primary-foreground: light-dark(rgb(255 255 255), rgb(13 13 13));
+  --secondary: light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: light-dark(
+    rgb(26 28 31 / 49.4%),
+    rgb(255 255 255 / 49.8%)
+  );
+  --accent: light-dark(rgb(229 242 255), rgb(13 39 63));
+  --accent-foreground: var(--primary);
+  --destructive: light-dark(rgb(226 85 7), rgb(255 133 73));
+  --border: light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));
+  --input: light-dark(
+    rgb(26 28 31 / 11.8%),
+    color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+  );
+  --ring: light-dark(rgb(51 156 255), rgb(131 195 255 / 76%));
+  --font-size-base: 14px;
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, &quot;Segoe UI&quot;, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: 12.5px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+  --color-background-primary: var(--background);
+  --color-text-primary: var(--foreground);
+  --color-border-secondary: var(--border);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--viz-font-weight-medium);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: superellipse(1.5);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget &gt; :not(.card) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: superellipse(1.5);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: superellipse(1.5);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  corner-shape: superellipse(1.5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+    [aria-pressed=&quot;true&quot;],
+    [aria-selected=&quot;true&quot;],
+    .is-selected
+  ) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;section id=&quot;round3-rank-bridge&quot; aria-label=&quot;72只全球半导体股票的下跌期抗跌排名与上涨期涨幅排名连接图&quot;&gt;
+  &lt;style&gt;
+    #round3-rank-bridge {
+      --row-h: 24px;
+      width: 100%;
+      color: var(--foreground);
+      letter-spacing: 0;
+    }
+
+    #round3-rank-bridge .rrb-head {
+      display: grid;
+      grid-template-areas: &quot;left metric right&quot;;
+      grid-template-columns: minmax(0, 1fr) minmax(150px, 0.7fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 10px;
+    }
+
+    #round3-rank-bridge .rrb-head-left {
+      grid-area: left;
+      text-align: left;
+    }
+
+    #round3-rank-bridge .rrb-head-metric {
+      grid-area: metric;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #round3-rank-bridge .rrb-head-right {
+      grid-area: right;
+      text-align: right;
+    }
+
+    #round3-rank-bridge .rrb-head strong,
+    #round3-rank-bridge .rrb-ticker {
+      font-weight: 500;
+    }
+
+    #round3-rank-bridge .rrb-detail {
+      min-height: 28px;
+      margin-bottom: 8px;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #round3-rank-bridge .rrb-plot {
+      position: relative;
+      width: 100%;
+    }
+
+    #round3-rank-bridge .rrb-wires,
+    #round3-rank-bridge .rrb-labels {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #round3-rank-bridge .rrb-wires {
+      overflow: visible;
+    }
+
+    #round3-rank-bridge .rrb-wire {
+      stroke: var(--muted-foreground);
+      stroke-width: 1;
+      stroke-opacity: 0.34;
+      vector-effect: non-scaling-stroke;
+      transition: stroke-opacity 120ms ease, stroke-width 120ms ease;
+    }
+
+    #round3-rank-bridge .rrb-hit {
+      stroke: transparent;
+      stroke-width: 10;
+      pointer-events: stroke;
+      vector-effect: non-scaling-stroke;
+    }
+
+    #round3-rank-bridge .rrb-wire-group.is-dim .rrb-wire {
+      stroke-opacity: 0.06;
+    }
+
+    #round3-rank-bridge .rrb-wire-group.is-active .rrb-wire {
+      stroke: var(--viz-series-1);
+      stroke-width: 3;
+      stroke-opacity: 1;
+    }
+
+    #round3-rank-bridge .rrb-label {
+      position: absolute;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: var(--row-h);
+      min-width: 0;
+      padding: 0 4px;
+      color: var(--foreground);
+      white-space: nowrap;
+      transition: opacity 120ms ease, background-color 120ms ease;
+    }
+
+    #round3-rank-bridge .rrb-label-left {
+      left: 0;
+    }
+
+    #round3-rank-bridge .rrb-label-right {
+      right: 0;
+    }
+
+    #round3-rank-bridge .rrb-label.is-dim {
+      opacity: 0.32;
+    }
+
+    #round3-rank-bridge .rrb-label.is-active {
+      background: var(--accent);
+      color: var(--accent-foreground);
+    }
+
+    #round3-rank-bridge .rrb-rank {
+      width: 2.2em;
+      flex: 0 0 2.2em;
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #round3-rank-bridge .rrb-label-right .rrb-rank {
+      text-align: right;
+    }
+
+    #round3-rank-bridge .rrb-ticker {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #round3-rank-bridge .rrb-value {
+      flex: 0 0 auto;
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #round3-rank-bridge .rrb-label-right .rrb-value {
+      margin-left: 0;
+    }
+
+    #round3-rank-bridge .rrb-label-right .rrb-ticker {
+      margin-left: auto;
+    }
+
+    @media (max-width: 520px) {
+      #round3-rank-bridge {
+        --row-h: 28px;
+      }
+
+      #round3-rank-bridge .rrb-head {
+        grid-template-areas:
+          &quot;metric metric&quot;
+          &quot;left right&quot;;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+
+      #round3-rank-bridge .rrb-label {
+        gap: 3px;
+        padding: 0 2px;
+      }
+
+      #round3-rank-bridge .rrb-rank {
+        width: 1.9em;
+        flex-basis: 1.9em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #round3-rank-bridge .rrb-wire,
+      #round3-rank-bridge .rrb-label {
+        transition: none;
+      }
+    }
+  &lt;/style&gt;
+
+  &lt;div class=&quot;rrb-head text-small&quot;&gt;
+    &lt;div class=&quot;rrb-head-left&quot;&gt;
+      &lt;strong&gt;下跌期&lt;/strong&gt;
+      &lt;span class=&quot;text-muted&quot;&gt;2026-03-02 → 03-30 · 跌幅由小到大&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rrb-head-metric&quot;&gt;
+      &lt;strong&gt;Spearman ρ = -0.2839&lt;/strong&gt;
+      &lt;span class=&quot;text-muted&quot;&gt;n = 72&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;rrb-head-right&quot;&gt;
+      &lt;strong&gt;上涨期&lt;/strong&gt;
+      &lt;span class=&quot;text-muted&quot;&gt;2026-03-30 → 06-22 · 涨幅由大到小&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;rrb-detail text-small&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;rrb-plot&quot;&gt;
+    &lt;svg class=&quot;rrb-wires&quot; role=&quot;img&quot; aria-labelledby=&quot;rrb-svg-title rrb-svg-desc&quot;&gt;
+      &lt;title id=&quot;rrb-svg-title&quot;&gt;抗跌排名与上涨排名连接图&lt;/title&gt;
+      &lt;desc id=&quot;rrb-svg-desc&quot;&gt;每条直线连接同一只股票在下跌期抗跌排名与上涨期涨幅排名的位置。大量交叉对应负的排名相关系数。&lt;/desc&gt;
+    &lt;/svg&gt;
+    &lt;div class=&quot;rrb-labels&quot; aria-label=&quot;逐股排名与收益&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    (() =&gt; {
+      const root = document.getElementById(&quot;round3-rank-bridge&quot;);
+      if (!root || root.dataset.ready === &quot;true&quot;) return;
+      root.dataset.ready = &quot;true&quot;;
+
+      const data = [{&quot;id&quot;:&quot;semi_001&quot;,&quot;ticker&quot;:&quot;MU&quot;,&quot;name&quot;:&quot;MICRON TECHNOLOGY INC&quot;,&quot;initial&quot;:-0.21987271,&quot;up&quot;:2.76438815},{&quot;id&quot;:&quot;semi_002&quot;,&quot;ticker&quot;:&quot;ASML&quot;,&quot;name&quot;:&quot;ASML HOLDING NV&quot;,&quot;initial&quot;:-0.0812955,&quot;up&quot;:0.49232128},{&quot;id&quot;:&quot;semi_003&quot;,&quot;ticker&quot;:&quot;2330&quot;,&quot;name&quot;:&quot;TAIWAN SEMICONDUCTOR MANUFACTURING&quot;,&quot;initial&quot;:-0.09579365,&quot;up&quot;:0.41387429},{&quot;id&quot;:&quot;semi_004&quot;,&quot;ticker&quot;:&quot;AVGO&quot;,&quot;name&quot;:&quot;BROADCOM INC&quot;,&quot;initial&quot;:-0.07776966,&quot;up&quot;:0.33857276},{&quot;id&quot;:&quot;semi_005&quot;,&quot;ticker&quot;:&quot;NVDA&quot;,&quot;name&quot;:&quot;NVIDIA CORP&quot;,&quot;initial&quot;:-0.09481072,&quot;up&quot;:0.26471618},{&quot;id&quot;:&quot;semi_006&quot;,&quot;ticker&quot;:&quot;000660&quot;,&quot;name&quot;:&quot;SK HYNIX INC&quot;,&quot;initial&quot;:-0.17719132,&quot;up&quot;:2.34420165},{&quot;id&quot;:&quot;semi_007&quot;,&quot;ticker&quot;:&quot;AMAT&quot;,&quot;name&quot;:&quot;APPLIED MATERIAL INC&quot;,&quot;initial&quot;:-0.13181793,&quot;up&quot;:0.98370833},{&quot;id&quot;:&quot;semi_008&quot;,&quot;ticker&quot;:&quot;LRCX&quot;,&quot;name&quot;:&quot;LAM RESEARCH CORP&quot;,&quot;initial&quot;:-0.13346522,&quot;up&quot;:1.04985997},{&quot;id&quot;:&quot;semi_009&quot;,&quot;ticker&quot;:&quot;AMD&quot;,&quot;name&quot;:&quot;ADVANCED MICRO DEVICES INC&quot;,&quot;initial&quot;:-0.01298964,&quot;up&quot;:1.81386464},{&quot;id&quot;:&quot;semi_010&quot;,&quot;ticker&quot;:&quot;INTC&quot;,&quot;name&quot;:&quot;INTEL CORPORATION CORP&quot;,&quot;initial&quot;:-0.0947253,&quot;up&quot;:2.42170447},{&quot;id&quot;:&quot;semi_011&quot;,&quot;ticker&quot;:&quot;KLAC&quot;,&quot;name&quot;:&quot;KLA CORP&quot;,&quot;initial&quot;:-0.09926707,&quot;up&quot;:0.94927998},{&quot;id&quot;:&quot;semi_012&quot;,&quot;ticker&quot;:&quot;TXN&quot;,&quot;name&quot;:&quot;TEXAS INSTRUMENT INC&quot;,&quot;initial&quot;:-0.11152425,&quot;up&quot;:0.79148346},{&quot;id&quot;:&quot;semi_013&quot;,&quot;ticker&quot;:&quot;ADI&quot;,&quot;name&quot;:&quot;ANALOG DEVICES INC&quot;,&quot;initial&quot;:-0.13722922,&quot;up&quot;:0.47377169},{&quot;id&quot;:&quot;semi_014&quot;,&quot;ticker&quot;:&quot;QCOM&quot;,&quot;name&quot;:&quot;QUALCOMM INC&quot;,&quot;initial&quot;:-0.0932011,&quot;up&quot;:0.75273131},{&quot;id&quot;:&quot;semi_015&quot;,&quot;ticker&quot;:&quot;6857&quot;,&quot;name&quot;:&quot;ADVANTEST CORP&quot;,&quot;initial&quot;:-0.18784952,&quot;up&quot;:0.53739546},{&quot;id&quot;:&quot;semi_016&quot;,&quot;ticker&quot;:&quot;8035&quot;,&quot;name&quot;:&quot;TOKYO ELECTRON LTD&quot;,&quot;initial&quot;:-0.09939821,&quot;up&quot;:1.0030896},{&quot;id&quot;:&quot;semi_017&quot;,&quot;ticker&quot;:&quot;2454&quot;,&quot;name&quot;:&quot;MEDIATEK INC&quot;,&quot;initial&quot;:-0.20526314,&quot;up&quot;:1.95695359},{&quot;id&quot;:&quot;semi_018&quot;,&quot;ticker&quot;:&quot;IFX&quot;,&quot;name&quot;:&quot;INFINEON TECHNOLOGIES AG&quot;,&quot;initial&quot;:-0.15974335,&quot;up&quot;:1.30278679},{&quot;id&quot;:&quot;semi_019&quot;,&quot;ticker&quot;:&quot;MRVL&quot;,&quot;name&quot;:&quot;MARVELL TECHNOLOGY INC&quot;,&quot;initial&quot;:0.08595092,&quot;up&quot;:2.50773387},{&quot;id&quot;:&quot;semi_020&quot;,&quot;ticker&quot;:&quot;NXPI&quot;,&quot;name&quot;:&quot;NXP SEMICONDUCTORS NV&quot;,&quot;initial&quot;:-0.1619393,&quot;up&quot;:0.72495852},{&quot;id&quot;:&quot;semi_021&quot;,&quot;ticker&quot;:&quot;MPWR&quot;,&quot;name&quot;:&quot;MONOLITHIC POWER SYSTEMS INC&quot;,&quot;initial&quot;:-0.12273976,&quot;up&quot;:0.53735728},{&quot;id&quot;:&quot;semi_022&quot;,&quot;ticker&quot;:&quot;TER&quot;,&quot;name&quot;:&quot;TERADYNE INC&quot;,&quot;initial&quot;:-0.15185829,&quot;up&quot;:0.65432459},{&quot;id&quot;:&quot;semi_023&quot;,&quot;ticker&quot;:&quot;6146&quot;,&quot;name&quot;:&quot;DISCO CORP&quot;,&quot;initial&quot;:-0.13742922,&quot;up&quot;:0.37712062},{&quot;id&quot;:&quot;semi_024&quot;,&quot;ticker&quot;:&quot;MCHP&quot;,&quot;name&quot;:&quot;MICROCHIP TECHNOLOGY INC&quot;,&quot;initial&quot;:-0.1917642,&quot;up&quot;:0.71870633},{&quot;id&quot;:&quot;semi_025&quot;,&quot;ticker&quot;:&quot;3711&quot;,&quot;name&quot;:&quot;ASE TECHNOLOGY HOLDING LTD&quot;,&quot;initial&quot;:-0.04588399,&quot;up&quot;:0.90664778},{&quot;id&quot;:&quot;semi_026&quot;,&quot;ticker&quot;:&quot;ASM&quot;,&quot;name&quot;:&quot;ASM INTERNATIONAL NV&quot;,&quot;initial&quot;:-0.10559174,&quot;up&quot;:0.71882091},{&quot;id&quot;:&quot;semi_027&quot;,&quot;ticker&quot;:&quot;6723&quot;,&quot;name&quot;:&quot;RENESAS ELECTRONICS CORP&quot;,&quot;initial&quot;:-0.22563395,&quot;up&quot;:1.24593451},{&quot;id&quot;:&quot;semi_028&quot;,&quot;ticker&quot;:&quot;ON&quot;,&quot;name&quot;:&quot;ON SEMICONDUCTOR CORP&quot;,&quot;initial&quot;:-0.16275576,&quot;up&quot;:1.36345676},{&quot;id&quot;:&quot;semi_029&quot;,&quot;ticker&quot;:&quot;Q&quot;,&quot;name&quot;:&quot;QNITY ELECTRONICS INC&quot;,&quot;initial&quot;:-0.136697,&quot;up&quot;:0.64063515},{&quot;id&quot;:&quot;semi_030&quot;,&quot;ticker&quot;:&quot;285A&quot;,&quot;name&quot;:&quot;KIOXIA HOLDINGS CORP&quot;,&quot;initial&quot;:-0.0694864,&quot;up&quot;:4.42957043},{&quot;id&quot;:&quot;semi_031&quot;,&quot;ticker&quot;:&quot;2303&quot;,&quot;name&quot;:&quot;UNITED MICRO ELECTRONICS CORP&quot;,&quot;initial&quot;:-0.11627912,&quot;up&quot;:1.8070176},{&quot;id&quot;:&quot;semi_032&quot;,&quot;ticker&quot;:&quot;STMPA&quot;,&quot;name&quot;:&quot;STMICROELECTRONICS NV&quot;,&quot;initial&quot;:-0.00572811,&quot;up&quot;:1.48905841},{&quot;id&quot;:&quot;semi_033&quot;,&quot;ticker&quot;:&quot;FSLR&quot;,&quot;name&quot;:&quot;FIRST SOLAR INC&quot;,&quot;initial&quot;:-0.07585312,&quot;up&quot;:0.4245262},{&quot;id&quot;:&quot;semi_034&quot;,&quot;ticker&quot;:&quot;ENTG&quot;,&quot;name&quot;:&quot;ENTEGRIS INC&quot;,&quot;initial&quot;:-0.19822882,&quot;up&quot;:0.69483835},{&quot;id&quot;:&quot;semi_035&quot;,&quot;ticker&quot;:&quot;CRDO&quot;,&quot;name&quot;:&quot;CREDO TECHNOLOGY GROUP HOLDING LTD&quot;,&quot;initial&quot;:-0.23122048,&quot;up&quot;:2.44516567},{&quot;id&quot;:&quot;semi_036&quot;,&quot;ticker&quot;:&quot;6920&quot;,&quot;name&quot;:&quot;LASERTEC CORP&quot;,&quot;initial&quot;:0.02945462,&quot;up&quot;:0.62861187},{&quot;id&quot;:&quot;semi_037&quot;,&quot;ticker&quot;:&quot;MTSI&quot;,&quot;name&quot;:&quot;MACOM TECHNOLOGY SOLUTIONS INC&quot;,&quot;initial&quot;:-0.1897192,&quot;up&quot;:0.89154613},{&quot;id&quot;:&quot;semi_038&quot;,&quot;ticker&quot;:&quot;MKSI&quot;,&quot;name&quot;:&quot;MKS&quot;,&quot;initial&quot;:-0.13833616,&quot;up&quot;:0.99970326},{&quot;id&quot;:&quot;semi_039&quot;,&quot;ticker&quot;:&quot;BESI&quot;,&quot;name&quot;:&quot;BE SEMICONDUCTOR INDUSTRIES NV&quot;,&quot;initial&quot;:-0.0758621,&quot;up&quot;:0.85028289},{&quot;id&quot;:&quot;semi_040&quot;,&quot;ticker&quot;:&quot;ALAB&quot;,&quot;name&quot;:&quot;ASTERA LABS INC&quot;,&quot;initial&quot;:-0.168229,&quot;up&quot;:3.38476133},{&quot;id&quot;:&quot;semi_041&quot;,&quot;ticker&quot;:&quot;TSEM&quot;,&quot;name&quot;:&quot;TOWER SEMICONDUCTOR LTD&quot;,&quot;initial&quot;:0.24565217,&quot;up&quot;:0.7019585},{&quot;id&quot;:&quot;semi_042&quot;,&quot;ticker&quot;:&quot;NVMI&quot;,&quot;name&quot;:&quot;NOVA LTD&quot;,&quot;initial&quot;:-0.01671249,&quot;up&quot;:0.25325583},{&quot;id&quot;:&quot;semi_043&quot;,&quot;ticker&quot;:&quot;LSCC&quot;,&quot;name&quot;:&quot;LATTICE SEMICONDUCTOR CORP&quot;,&quot;initial&quot;:-0.15289914,&quot;up&quot;:0.81985472},{&quot;id&quot;:&quot;semi_044&quot;,&quot;ticker&quot;:&quot;2344&quot;,&quot;name&quot;:&quot;WINBOND ELECTRONICS CORP&quot;,&quot;initial&quot;:-0.24910112,&quot;up&quot;:1.38709677},{&quot;id&quot;:&quot;semi_045&quot;,&quot;ticker&quot;:&quot;7735&quot;,&quot;name&quot;:&quot;SCREEN HOLDINGS LTD&quot;,&quot;initial&quot;:-0.17257376,&quot;up&quot;:0.86533611},{&quot;id&quot;:&quot;semi_046&quot;,&quot;ticker&quot;:&quot;2449&quot;,&quot;name&quot;:&quot;KING YUAN ELECTRONICS LTD&quot;,&quot;initial&quot;:-0.13924051,&quot;up&quot;:0.24632353},{&quot;id&quot;:&quot;semi_047&quot;,&quot;ticker&quot;:&quot;RMBS&quot;,&quot;name&quot;:&quot;RAMBUS INC&quot;,&quot;initial&quot;:-0.19366904,&quot;up&quot;:0.76031607},{&quot;id&quot;:&quot;semi_048&quot;,&quot;ticker&quot;:&quot;2408&quot;,&quot;name&quot;:&quot;NANYA TECHNOLOGY CORP&quot;,&quot;initial&quot;:-0.2263158,&quot;up&quot;:1.29024953},{&quot;id&quot;:&quot;semi_049&quot;,&quot;ticker&quot;:&quot;ONTO&quot;,&quot;name&quot;:&quot;ONTO INNOVATION INC&quot;,&quot;initial&quot;:-0.13198807,&quot;up&quot;:0.83795629},{&quot;id&quot;:&quot;semi_050&quot;,&quot;ticker&quot;:&quot;8299&quot;,&quot;name&quot;:&quot;PHISON ELECTRONICS CORP&quot;,&quot;initial&quot;:-0.16406254,&quot;up&quot;:0.60747669},{&quot;id&quot;:&quot;semi_051&quot;,&quot;ticker&quot;:&quot;042700&quot;,&quot;name&quot;:&quot;HANMI SEMICONDUCTOR LTD&quot;,&quot;initial&quot;:-0.19224994,&quot;up&quot;:0.15738964},{&quot;id&quot;:&quot;semi_052&quot;,&quot;ticker&quot;:&quot;1347&quot;,&quot;name&quot;:&quot;HUA HONG SEMICONDUCTOR LTD&quot;,&quot;initial&quot;:-0.12318448,&quot;up&quot;:1.01963198},{&quot;id&quot;:&quot;semi_053&quot;,&quot;ticker&quot;:&quot;SWKS&quot;,&quot;name&quot;:&quot;SKYWORKS SOLUTIONS INC&quot;,&quot;initial&quot;:-0.10911247,&quot;up&quot;:0.46365612},{&quot;id&quot;:&quot;semi_054&quot;,&quot;ticker&quot;:&quot;5274&quot;,&quot;name&quot;:&quot;ASPEED TECHNOLOGY INC&quot;,&quot;initial&quot;:0.18105269,&quot;up&quot;:0.71791429},{&quot;id&quot;:&quot;semi_055&quot;,&quot;ticker&quot;:&quot;SITM&quot;,&quot;name&quot;:&quot;SITIME CORP&quot;,&quot;initial&quot;:-0.29394279,&quot;up&quot;:1.41981804},{&quot;id&quot;:&quot;semi_056&quot;,&quot;ticker&quot;:&quot;SMTC&quot;,&quot;name&quot;:&quot;SEMTECH CORP&quot;,&quot;initial&quot;:-0.26677053,&quot;up&quot;:1.47457859},{&quot;id&quot;:&quot;semi_057&quot;,&quot;ticker&quot;:&quot;3661&quot;,&quot;name&quot;:&quot;ALCHIP TECHNOLOGIES LTD&quot;,&quot;initial&quot;:-0.2005814,&quot;up&quot;:0.57272727},{&quot;id&quot;:&quot;semi_058&quot;,&quot;ticker&quot;:&quot;3653&quot;,&quot;name&quot;:&quot;JENTECH PRECISION INDUSTRIAL LTD&quot;,&quot;initial&quot;:0.27750411,&quot;up&quot;:-0.01285347},{&quot;id&quot;:&quot;semi_059&quot;,&quot;ticker&quot;:&quot;6525&quot;,&quot;name&quot;:&quot;KOKUSAI ELECTRIC CORP&quot;,&quot;initial&quot;:-0.17709636,&quot;up&quot;:0.98688272},{&quot;id&quot;:&quot;semi_060&quot;,&quot;ticker&quot;:&quot;6223&quot;,&quot;name&quot;:&quot;MPI CORP&quot;,&quot;initial&quot;:0.33392862,&quot;up&quot;:0.72021413},{&quot;id&quot;:&quot;semi_061&quot;,&quot;ticker&quot;:&quot;FORM&quot;,&quot;name&quot;:&quot;FORMFACTOR INC&quot;,&quot;initial&quot;:-0.08314938,&quot;up&quot;:0.71381684},{&quot;id&quot;:&quot;semi_062&quot;,&quot;ticker&quot;:&quot;3443&quot;,&quot;name&quot;:&quot;GLOBAL UNICHIP CORP&quot;,&quot;initial&quot;:-0.12665405,&quot;up&quot;:1.06781932},{&quot;id&quot;:&quot;semi_063&quot;,&quot;ticker&quot;:&quot;2379&quot;,&quot;name&quot;:&quot;REALTEK SEMICONDUCTOR CORP&quot;,&quot;initial&quot;:0.02198953,&quot;up&quot;:0.8442623},{&quot;id&quot;:&quot;semi_064&quot;,&quot;ticker&quot;:&quot;CRUS&quot;,&quot;name&quot;:&quot;CIRRUS LOGIC INC&quot;,&quot;initial&quot;:-0.03286022,&quot;up&quot;:0.19576376},{&quot;id&quot;:&quot;semi_065&quot;,&quot;ticker&quot;:&quot;6770&quot;,&quot;name&quot;:&quot;POWERCHIP SEMICONDUCTOR MANUFACTUR&quot;,&quot;initial&quot;:-0.22326208,&quot;up&quot;:0.40447505},{&quot;id&quot;:&quot;semi_066&quot;,&quot;ticker&quot;:&quot;QRVO&quot;,&quot;name&quot;:&quot;QORVO INC&quot;,&quot;initial&quot;:-0.0720215,&quot;up&quot;:0.34148919},{&quot;id&quot;:&quot;semi_067&quot;,&quot;ticker&quot;:&quot;3034&quot;,&quot;name&quot;:&quot;NOVATEK MICROELECTRONICS CORP&quot;,&quot;initial&quot;:0.0116429,&quot;up&quot;:0.45012798},{&quot;id&quot;:&quot;semi_068&quot;,&quot;ticker&quot;:&quot;SLAB&quot;,&quot;name&quot;:&quot;SILICON LABORATORIES INC&quot;,&quot;initial&quot;:0.00458739,&quot;up&quot;:0.0676706},{&quot;id&quot;:&quot;semi_069&quot;,&quot;ticker&quot;:&quot;6963&quot;,&quot;name&quot;:&quot;ROHM LTD&quot;,&quot;initial&quot;:0.08597337,&quot;up&quot;:0.81824},{&quot;id&quot;:&quot;semi_070&quot;,&quot;ticker&quot;:&quot;2337&quot;,&quot;name&quot;:&quot;MACRONIX INTERNATIONAL LTD&quot;,&quot;initial&quot;:0.10344828,&quot;up&quot;:0.44921875},{&quot;id&quot;:&quot;semi_071&quot;,&quot;ticker&quot;:&quot;AMKR&quot;,&quot;name&quot;:&quot;AMKOR TECHNOLOGY INC&quot;,&quot;initial&quot;:-0.13555645,&quot;up&quot;:1.27043055},{&quot;id&quot;:&quot;semi_072&quot;,&quot;ticker&quot;:&quot;RGTI&quot;,&quot;name&quot;:&quot;RIGETTI COMPUTING INC&quot;,&quot;initial&quot;:-0.27077449,&quot;up&quot;:0.65736433}];
+      const svg = root.querySelector(&quot;.rrb-wires&quot;);
+      const labels = root.querySelector(&quot;.rrb-labels&quot;);
+      const plot = root.querySelector(&quot;.rrb-plot&quot;);
+      const detail = root.querySelector(&quot;.rrb-detail&quot;);
+      const namespace = &quot;http://www.w3.org/2000/svg&quot;;
+      const left = [...data].sort((a, b) =&gt; (b.initial - a.initial) || a.id.localeCompare(b.id));
+      const right = [...data].sort((a, b) =&gt; (b.up - a.up) || a.id.localeCompare(b.id));
+      const leftRank = new Map(left.map((item, index) =&gt; [item.id, index + 1]));
+      const rightRank = new Map(right.map((item, index) =&gt; [item.id, index + 1]));
+      const labelNodes = [];
+      const wireNodes = new Map();
+
+      const percent = value =&gt; `${value &gt;= 0 ? &quot;+&quot; : &quot;&quot;}${(value * 100).toFixed(2)}%`;
+      const makeSpan = (className, text) =&gt; {
+        const span = document.createElement(&quot;span&quot;);
+        span.className = className;
+        span.textContent = text;
+        return span;
+      };
+
+      const addLabel = (item, side, rank) =&gt; {
+        const row = document.createElement(&quot;div&quot;);
+        row.className = `rrb-label rrb-label-${side} text-small`;
+        row.dataset.id = item.id;
+        row.dataset.rank = String(rank);
+        row.setAttribute(
+          &quot;aria-label&quot;,
+          `${item.name}，${side === &quot;left&quot; ? &quot;抗跌&quot; : &quot;上涨&quot;}第${rank}名，${side === &quot;left&quot; ? percent(item.initial) : percent(item.up)}`
+        );
+        const rankNode = makeSpan(&quot;rrb-rank&quot;, String(rank).padStart(2, &quot;0&quot;));
+        const tickerNode = makeSpan(&quot;rrb-ticker&quot;, item.ticker);
+        const valueNode = makeSpan(&quot;rrb-value&quot;, side === &quot;left&quot; ? percent(item.initial) : percent(item.up));
+        if (side === &quot;left&quot;) {
+          row.append(rankNode, tickerNode, valueNode);
+        } else {
+          row.append(valueNode, tickerNode, rankNode);
+        }
+        row.addEventListener(&quot;pointerenter&quot;, () =&gt; setActive(item.id));
+        row.addEventListener(&quot;pointerdown&quot;, () =&gt; setActive(item.id));
+        labels.appendChild(row);
+        labelNodes.push(row);
+      };
+
+      left.forEach((item, index) =&gt; addLabel(item, &quot;left&quot;, index + 1));
+      right.forEach((item, index) =&gt; addLabel(item, &quot;right&quot;, index + 1));
+
+      data.forEach(item =&gt; {
+        const group = document.createElementNS(namespace, &quot;g&quot;);
+        group.classList.add(&quot;rrb-wire-group&quot;);
+        group.dataset.id = item.id;
+
+        const wire = document.createElementNS(namespace, &quot;line&quot;);
+        wire.classList.add(&quot;rrb-wire&quot;);
+        const hit = document.createElementNS(namespace, &quot;line&quot;);
+        hit.classList.add(&quot;rrb-hit&quot;);
+        hit.addEventListener(&quot;pointerenter&quot;, () =&gt; setActive(item.id));
+        hit.addEventListener(&quot;pointerdown&quot;, () =&gt; setActive(item.id));
+
+        group.append(wire, hit);
+        svg.appendChild(group);
+        wireNodes.set(item.id, { group, wire, hit });
+      });
+
+      const showAggregate = () =&gt; {
+        detail.textContent = &quot;72 只股票 · 抗跌排名 vs 上涨排名 · Spearman ρ = -0.2839&quot;;
+      };
+
+      const setActive = id =&gt; {
+        const selected = id ? data.find(item =&gt; item.id === id) : null;
+        labelNodes.forEach(node =&gt; {
+          const match = selected &amp;&amp; node.dataset.id === selected.id;
+          node.classList.toggle(&quot;is-active&quot;, Boolean(match));
+          node.classList.toggle(&quot;is-dim&quot;, Boolean(selected &amp;&amp; !match));
+        });
+        wireNodes.forEach((entry, key) =&gt; {
+          const match = selected &amp;&amp; key === selected.id;
+          entry.group.classList.toggle(&quot;is-active&quot;, Boolean(match));
+          entry.group.classList.toggle(&quot;is-dim&quot;, Boolean(selected &amp;&amp; !match));
+        });
+        if (!selected) {
+          showAggregate();
+          return;
+        }
+        const leftPosition = leftRank.get(selected.id);
+        const rightPosition = rightRank.get(selected.id);
+        const shift = rightPosition - leftPosition;
+        detail.textContent = `${selected.ticker} · ${selected.name} · 下跌期 ${percent(selected.initial)}（第${leftPosition}）· 上涨期 ${percent(selected.up)}（第${rightPosition}）· 名次变化 ${shift &gt;= 0 ? &quot;+&quot; : &quot;&quot;}${shift}`;
+        svg.appendChild(wireNodes.get(selected.id).group);
+      };
+
+      const layout = () =&gt; {
+        const width = Math.max(1, plot.clientWidth);
+        const rowHeight = parseFloat(getComputedStyle(root).getPropertyValue(&quot;--row-h&quot;)) || 24;
+        const labelWidth = Math.max(132, Math.min(240, width * (width &lt;= 520 ? 0.42 : 0.34)));
+        const height = rowHeight * data.length;
+        const x1 = labelWidth;
+        const x2 = width - labelWidth;
+
+        plot.style.height = `${height}px`;
+        svg.setAttribute(&quot;viewBox&quot;, `0 0 ${width} ${height}`);
+        svg.setAttribute(&quot;preserveAspectRatio&quot;, &quot;none&quot;);
+
+        labelNodes.forEach(node =&gt; {
+          const rank = Number(node.dataset.rank);
+          node.style.width = `${labelWidth - 4}px`;
+          node.style.transform = `translateY(${(rank - 1) * rowHeight}px)`;
+        });
+
+        data.forEach(item =&gt; {
+          const y1 = (leftRank.get(item.id) - 0.5) * rowHeight;
+          const y2 = (rightRank.get(item.id) - 0.5) * rowHeight;
+          const entry = wireNodes.get(item.id);
+          [entry.wire, entry.hit].forEach(line =&gt; {
+            line.setAttribute(&quot;x1&quot;, x1);
+            line.setAttribute(&quot;y1&quot;, y1);
+            line.setAttribute(&quot;x2&quot;, x2);
+            line.setAttribute(&quot;y2&quot;, y2);
+          });
+        });
+      };
+
+      plot.addEventListener(&quot;pointerleave&quot;, () =&gt; setActive(null));
+      showAggregate();
+      layout();
+
+      if (&quot;ResizeObserver&quot; in window) {
+        new ResizeObserver(layout).observe(plot);
+      } else {
+        window.addEventListener(&quot;resize&quot;, layout);
+      }
+    })();
+  &lt;/script&gt;
+&lt;/section&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+
+  const getTrigger = (target) =&gt;
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest(&quot;[data-tooltip]&quot;)
+      : null;
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handleLeave = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    document.removeEventListener(&quot;pointerover&quot;, handlePointerOpen);
+    document.removeEventListener(&quot;pointerout&quot;, handleLeave);
+    document.removeEventListener(&quot;focusin&quot;, handleFocusIn);
+    document.removeEventListener(&quot;focusout&quot;, handleLeave);
+    document.removeEventListener(&quot;keydown&quot;, handleKeyDown);
+    document.removeEventListener(&quot;contextmenu&quot;, handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener(&quot;pointerover&quot;, handlePointerOpen);
+  document.addEventListener(&quot;pointerout&quot;, handleLeave);
+  document.addEventListener(&quot;focusin&quot;, handleFocusIn);
+  document.addEventListener(&quot;focusout&quot;, handleLeave);
+  document.addEventListener(&quot;keydown&quot;, handleKeyDown);
+  document.addEventListener(&quot;contextmenu&quot;, handleContextMenu);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</body>
+</html>
